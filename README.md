@@ -1,0 +1,26 @@
+# Security Notes
+
+Bilingual (Thai / English) study notes from my cybersecurity training, written as I go.
+Each note covers the room's key ideas, fills in gaps with extra content (marked ➕), and ends with a **Security angle** from both the attacker's and the defender's side.
+
+## Contents
+
+### TryHackMe – Pre Security path
+| Date | Topic |
+|---|---|
+| 2026-12-01 | [Computer Fundamentals: Inside a Computer System, Computer Types, Client-Server Basics](tryhackme/2026-12-01-computer-fundamentals.md) |
+| 2026-12-02 | [Computer Fundamentals: Virtualisation Basics](tryhackme/2026-12-02-computer-fundamentals.md) |
+| 2026-12-03 | [Computer Fundamentals: Cloud Computing Fundamentals](tryhackme/2026-12-03-computer-fundamentals.md) |
+| 2026-12-04 | [Operating Systems Basics: Introduction, Windows Basics, Linux CLI Basics](tryhackme/2026-12-04-operating-systems-basics.md) |
+| 2026-12-05 | [Operating Systems Basics: Windows CLI Basics](tryhackme/2026-12-05-operating-systems-basics.md) |
+| 2026-12-06 | [Operating System Security](tryhackme/2026-12-06-operating-system-security.md) |
+| 2026-12-06 | [Data Representation: binary, hexadecimal, octal](tryhackme/2026-12-06-data-representation.md) |
+
+### OverTheWire
+- [Bandit](overthewire/bandit.md): Linux command line over SSH (levels 0–8 so far)
+
+## Rules I follow
+- Level passwords and flags are never published.
+- Techniques are practised only in labs and on platforms that allow it (TryHackMe, OverTheWire, Hack The Box, PortSwigger).
+
+Profile: [TryHackMe](https://tryhackme.com/p/apisitnice731) · [GitHub](https://github.com/woomn)
