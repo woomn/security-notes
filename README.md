@@ -16,6 +16,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-06 | [Operating System Security](tryhackme/2026-12-06-operating-system-security.md) |
 | 2026-12-06 | [Data Representation: binary, hexadecimal, octal](tryhackme/2026-12-06-data-representation.md) |
 | 2026-12-07 | [Data Encoding: ASCII, Unicode, UTF-8/16/32](tryhackme/2026-12-07-data-encoding.md) |
+| 2026-12-07 | [Python: Simple Demo: variables, conditionals, loops](tryhackme/2026-12-07-python-simple-demo.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux command line over SSH (levels 0–8 so far)
