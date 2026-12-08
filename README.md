@@ -20,6 +20,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-07 | [JavaScript: Simple Demo: const/let, input, if/else, while](tryhackme/2026-12-07-javascript-simple-demo.md) |
 | 2026-12-07 | [Database SQL Basics: tables, SELECT, WHERE, ORDER BY](tryhackme/2026-12-07-database-sql-basics.md) |
 | 2026-12-08 | [What is Networking?: IP vs MAC, private/public IP, IPv4 vs IPv6, MAC spoofing](tryhackme/2026-12-08-what-is-networking.md) |
+| 2026-12-08 | [Intro to LAN: topologies (Star, Bus, Ring), switch vs hub vs router](tryhackme/2026-12-08-intro-to-lan.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux command line over SSH (levels 0–8 so far)
