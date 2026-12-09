@@ -22,6 +22,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-08 | [What is Networking?: IP vs MAC, private/public IP, IPv4 vs IPv6, MAC spoofing](tryhackme/2026-12-08-what-is-networking.md) |
 | 2026-12-08 | [Intro to LAN: topologies (Star, Bus, Ring), switch vs hub vs router](tryhackme/2026-12-08-intro-to-lan.md) |
 | 2026-12-09 | [OSI Model: 7 layers, encapsulation, TCP vs UDP, attacks by layer](tryhackme/2026-12-09-osi-model.md) |
+| 2026-12-09 | [Packets & Frames: TCP handshake, UDP, TCP flags, common ports](tryhackme/2026-12-09-packets-and-frames.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux command line over SSH (levels 0–8 so far)
