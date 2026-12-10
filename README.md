@@ -25,6 +25,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-09 | [Packets & Frames: TCP handshake, UDP, TCP flags, common ports](tryhackme/2026-12-09-packets-and-frames.md) |
 | 2026-12-09 | [Extending Your Network: port forwarding, firewalls, VPN, switches & VLAN](tryhackme/2026-12-09-extending-your-network.md) |
 | 2026-12-10 | [DNS in Detail: making a request — cache, recursive, root, TLD, authoritative, TTL](tryhackme/2026-12-10-dns-in-detail.md) |
+| 2026-12-10 | [HTTP in Detail: URL parts, requests & responses, headers](tryhackme/2026-12-10-http-in-detail.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux command line over SSH (levels 0–8 so far)
