@@ -2,7 +2,7 @@
 
 Concepts and commands I practised while playing the [Bandit](https://overthewire.org/wargames/bandit/) wargame, a beginner Linux command-line challenge played over SSH.
 
-**Progress:** Level 0 → 10 (started Dec 2026)
+**Progress:** Level 0 → 11 (started Dec 2026)
 
 > OverTheWire asks players not to post passwords, spoilers or solution write-ups. These notes are grouped by **topic**, not by level, and don't say which command solves which level. My level-by-level notes stay private.
 > คำแนะนำของ OverTheWire: ห้ามโพสต์รหัสผ่าน สปอยล์ หรือ write-up เฉลย โน้ตนี้จึงจัดตาม **หัวข้อ** ไม่ใช่ตามด่าน
@@ -72,6 +72,12 @@ ssh <user>@<host> -p <port>
 - Combine with `grep` to filter: `strings FILE | grep PATTERN`.
 - Security use: a quick first look at malware or unknown programs — URLs, IPs, hard-coded passwords and messages often show up without running the file.
 
+## Base64: encoding is not encryption
+- Base64 text uses only `A–Z a–z 0–9 + /`, has no spaces and often ends with `=` or `==` (padding).
+- `base64 FILE` encodes, `base64 -d FILE` decodes. Example: `echo "hello" | base64` → `aGVsbG8K`.
+- **Encoding** (base64) needs no key and anyone can reverse it. **Encryption** (AES) needs a key. **Hashing** (SHA-256) is one-way.
+- Security use: a password "hidden" as base64 in a config file, cookie or source code is effectively leaked. HTTP Basic Auth is only base64, so it must run over HTTPS.
+
 ## Pipes
 - `CMD1 | CMD2` sends the output of CMD1 as the input of CMD2. Read left to right in the order things happen.
 
@@ -100,3 +106,4 @@ ssh <user>@<host> -p <port>
 | `CMD1 \| CMD2` | Send output of CMD1 into CMD2 |
 | `sort FILE \| uniq -c` | Count how often each line appears |
 | `strings FILE` | Extract readable text from a binary file |
+| `base64 -d FILE` | Decode base64 text |
