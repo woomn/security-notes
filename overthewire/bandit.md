@@ -2,7 +2,7 @@
 
 Concepts and commands I practised while playing the [Bandit](https://overthewire.org/wargames/bandit/) wargame, a beginner Linux command-line challenge played over SSH.
 
-**Progress:** Level 0 → 9 (started Dec 2026)
+**Progress:** Level 0 → 10 (started Dec 2026)
 
 > OverTheWire asks players not to post passwords, spoilers or solution write-ups. These notes are grouped by **topic**, not by level, and don't say which command solves which level. My level-by-level notes stay private.
 > คำแนะนำของ OverTheWire: ห้ามโพสต์รหัสผ่าน สปอยล์ หรือ write-up เฉลย โน้ตนี้จึงจัดตาม **หัวข้อ** ไม่ใช่ตามด่าน
@@ -66,6 +66,12 @@ ssh <user>@<host> -p <port>
 - Note: `uniq A B` reads file A and **writes to file B** — to chain commands, use a pipe instead.
 - Log-analysis classic: `sort | uniq -c | sort -nr` shows the most frequent lines first (e.g. IPs hitting a server).
 
+## Reading text inside binary files
+- `cat` on a binary file prints unreadable garbage. Check first with `file FILE`.
+- `strings FILE` extracts only the human-readable text (4+ printable characters in a row; `-n N` changes the minimum).
+- Combine with `grep` to filter: `strings FILE | grep PATTERN`.
+- Security use: a quick first look at malware or unknown programs — URLs, IPs, hard-coded passwords and messages often show up without running the file.
+
 ## Pipes
 - `CMD1 | CMD2` sends the output of CMD1 as the input of CMD2. Read left to right in the order things happen.
 
@@ -93,3 +99,4 @@ ssh <user>@<host> -p <port>
 | `grep PATTERN FILE` | Print lines matching a pattern |
 | `CMD1 \| CMD2` | Send output of CMD1 into CMD2 |
 | `sort FILE \| uniq -c` | Count how often each line appears |
+| `strings FILE` | Extract readable text from a binary file |
