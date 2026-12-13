@@ -1,84 +1,63 @@
-# OverTheWire: Bandit
+# OverTheWire: Bandit — Linux commands I learned
 
-Notes from the [Bandit](https://overthewire.org/wargames/bandit/) wargame, a beginner Linux command-line challenge played over SSH.
+Concepts and commands I practised while playing the [Bandit](https://overthewire.org/wargames/bandit/) wargame, a beginner Linux command-line challenge played over SSH.
 
 **Progress:** Level 0 → 8 (started Dec 2026)
 
-> Passwords are intentionally left out, as OverTheWire asks players not to publish them.
+> OverTheWire asks players not to post passwords, spoilers or solution write-ups. These notes are grouped by **topic**, not by level, and don't say which command solves which level. My level-by-level notes stay private.
+> คำแนะนำของ OverTheWire: ห้ามโพสต์รหัสผ่าน สปอยล์ หรือ write-up เฉลย โน้ตนี้จึงจัดตาม **หัวข้อ** ไม่ใช่ตามด่าน
 
-## Connecting
+## Connecting with SSH
 ```bash
-ssh bandit<N>@bandit.labs.overthewire.org -p 2220
+ssh <user>@<host> -p <port>
 ```
-- `-p 2220` connects on port 2220 instead of SSH's default port 22.
+- `-p` connects on a custom port instead of SSH's default port 22.
 - On first connect, SSH asks to trust the server's key fingerprint and stores it in `~/.ssh/known_hosts`. If that fingerprint ever changes unexpectedly, stop: it may be a man-in-the-middle attack.
 
-## Level 0 → 1: Reading a file
-```bash
-ls
-cat readme
-```
-**Why:** `ls` lists the files in the current directory and `cat` prints a file's contents.
+## Exploring a system
+- `ls` lists files; `ls -la` also shows **hidden files** (names starting with `.`) and details.
+- `cd DIR` enters a folder, `cd ..` goes up, `pwd` shows where you are.
+- `cat FILE` prints a file. `man CMD` opens a command's manual (`q` to quit).
 
-## Level 1 → 2: A file named `-`
-```bash
-cat ./-
-```
-**Why:** Many commands treat a lone `-` as "read from standard input", so `cat -` just waits for keyboard input. Prefixing `./` makes it an explicit path to the file in the current directory.
+## Awkward file names
+| Problem | Why it breaks | Fix |
+|---|---|---|
+| Name is just `-` | Many commands read `-` as "standard input" | Give a path: `./-` |
+| Name starts with `-` or `--` | Parsed as an option | `./name` or `cmd -- name` (`--` = end of options) |
+| Name has spaces | The shell splits arguments on spaces | Quote it: `"my file"`, or press Tab to auto-complete |
 
-## Level 2 → 3: Spaces and leading dashes
-```bash
-cat ./"--spaces in this filename--"
+## Reading permissions (`ls -l`)
 ```
-**Why:** The shell splits arguments on spaces, so quotes keep the name together. The name also starts with `--`, which would be parsed as an option, so `./` is needed too.
-**Alternatives:** `cat -- "--spaces in this filename--"` (`--` marks the end of options), or type part of the name and press Tab to auto-complete with escaped spaces.
-
-## Level 3 → 4: Hidden files
-```bash
-cd inhere
-ls -la
-cat ...Hiding-From-You
-```
-**Why:** Names starting with `.` are hidden from a plain `ls`. `-a` shows all files and `-l` shows details.
-
-Reading the permissions from `ls -l`:
-```
--rw-r-----  1  bandit4  bandit3  33  ...Hiding-From-You
+-rw-r-----  1  alice  staff  33  notes.txt
 ```
 | Field | Meaning |
 |---|---|
 | `-` | Regular file (`d` = directory) |
-| `rw-` | Owner (`bandit4`) can read and write |
-| `r--` | Group (`bandit3`) can read, which is why we can open it |
+| `rw-` | Owner (`alice`) can read and write |
+| `r--` | Group (`staff`) can read |
 | `---` | Everyone else has no access |
-| `33` | Size in bytes (32-character password + newline) |
+| `33` | Size in bytes |
 
-## Level 4 → 5: The only human-readable file
-```bash
-cd inhere
-file ./*
-cat ./-file07
-```
-**Why:** Most of the ten `-fileNN` files contain binary data. `file` inspects a file's contents (not its extension) and reports its type; only one is `ASCII text`. `./*` expands to every file in the folder, and `./` stops the leading `-` being read as an option.
+## Identifying files by content
+- `file FILE` inspects the **contents** (not the extension) and reports the type, e.g. `ASCII text` vs `data`.
+- `file ./*` checks every file in a folder at once.
 
-## Level 5 → 6: Finding a file by its properties
-```bash
-find inhere -type f -size 1033c ! -executable
-```
-**Why:** `find` searches a folder and all sub-folders. `-type f` = regular files, `-size 1033c` = exactly 1033 bytes (`c` = bytes; `b` would mean 512-byte blocks), `! -executable` = not executable.
-**Mistakes I made:** `-size c` without a number, and running `find inhere` while already inside `inhere` (use `.` for the current folder).
+## Finding files with `find`
+| Option | Meaning |
+|---|---|
+| `find DIR` | Search `DIR` and all sub-folders (`.` = current folder, `/` = whole system) |
+| `-type f` / `-type d` | Files only / directories only |
+| `-size Nc` | Exactly N bytes (`c` = bytes; plain `N` means 512-byte blocks) |
+| `-user U` / `-group G` | Owned by user U / group G |
+| `! -executable` | NOT executable (`!` negates the next test) |
 
-## Level 6 → 7: Searching the whole server
-```bash
-find / -user bandit7 -group bandit6 -size 33c 2>/dev/null
-```
-**Why:** `/` is the root directory, so the search covers the whole system. `-user`/`-group` filter by owner and group. Searching as a low-privilege user produces many `Permission denied` errors; `2>/dev/null` sends stderr (stream 2) to `/dev/null`, which discards it. The file was hidden in `/var/lib/dpkg/info/`.
+## Hiding error messages
+- Every program has **stdout** (stream 1) and **stderr** (stream 2).
+- `2>/dev/null` sends errors to `/dev/null`, which throws them away — handy when a search prints hundreds of `Permission denied` lines.
 
-## Level 7 → 8: Finding a line in a large file
-```bash
-grep millionth data.txt
-```
-**Why:** `grep PATTERN FILE` prints only matching lines. Useful options: `-i` (ignore case), `-n` (line numbers), `-r` (recursive), `-v` (invert match).
+## Searching text with `grep`
+- `grep PATTERN FILE` prints only matching lines.
+- Useful options: `-i` ignore case, `-n` line numbers, `-r` search folders recursively, `-v` invert (non-matching lines).
 
 ## Security takeaways
 - Attackers hide tools and backdoors in dot-files and odd names like `...`, so always use `ls -la` when exploring a system.

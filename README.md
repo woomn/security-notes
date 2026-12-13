@@ -30,7 +30,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-13 | [Putting It All Together: URL-to-page flow, load balancer, CDN, WAF, virtual hosts, static vs dynamic](tryhackme/2026-12-13-putting-it-all-together.md) |
 
 ### OverTheWire
-- [Bandit](overthewire/bandit.md): Linux command line over SSH (levels 0–8 so far)
+- [Bandit](overthewire/bandit.md): Linux commands I learned, grouped by topic (no level solutions, per OverTheWire rules)
 
 ## Rules I follow
 - Level passwords and flags are never published.
