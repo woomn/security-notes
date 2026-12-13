@@ -2,7 +2,7 @@
 
 Concepts and commands I practised while playing the [Bandit](https://overthewire.org/wargames/bandit/) wargame, a beginner Linux command-line challenge played over SSH.
 
-**Progress:** Level 0 → 8 (started Dec 2026)
+**Progress:** Level 0 → 9 (started Dec 2026)
 
 > OverTheWire asks players not to post passwords, spoilers or solution write-ups. These notes are grouped by **topic**, not by level, and don't say which command solves which level. My level-by-level notes stay private.
 > คำแนะนำของ OverTheWire: ห้ามโพสต์รหัสผ่าน สปอยล์ หรือ write-up เฉลย โน้ตนี้จึงจัดตาม **หัวข้อ** ไม่ใช่ตามด่าน
@@ -59,6 +59,16 @@ ssh <user>@<host> -p <port>
 - `grep PATTERN FILE` prints only matching lines.
 - Useful options: `-i` ignore case, `-n` line numbers, `-r` search folders recursively, `-v` invert (non-matching lines).
 
+## Sorting and de-duplicating lines
+- `sort FILE` sorts lines alphabetically (`-n` numeric, `-r` reverse).
+- `uniq` only compares **neighbouring** lines, so it is almost always used after `sort`.
+- `uniq -c` counts repeats, `-d` shows only repeated lines, `-u` shows only lines that appear once.
+- Note: `uniq A B` reads file A and **writes to file B** — to chain commands, use a pipe instead.
+- Log-analysis classic: `sort | uniq -c | sort -nr` shows the most frequent lines first (e.g. IPs hitting a server).
+
+## Pipes
+- `CMD1 | CMD2` sends the output of CMD1 as the input of CMD2. Read left to right in the order things happen.
+
 ## Security takeaways
 - Attackers hide tools and backdoors in dot-files and odd names like `...`, so always use `ls -la` when exploring a system.
 - Reading file permissions is the foundation of privilege escalation: look for files you should not be able to read or write, but can.
@@ -81,3 +91,5 @@ ssh <user>@<host> -p <port>
 | `find / -user U -group G` | Find files by owner and group |
 | `2>/dev/null` | Discard error messages |
 | `grep PATTERN FILE` | Print lines matching a pattern |
+| `CMD1 \| CMD2` | Send output of CMD1 into CMD2 |
+| `sort FILE \| uniq -c` | Count how often each line appears |
