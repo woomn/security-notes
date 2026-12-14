@@ -28,6 +28,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-10 | [HTTP in Detail: URL parts, requests & responses, headers](tryhackme/2026-12-10-http-in-detail.md) |
 | 2026-12-13 | [How Websites Work: front/back end, HTML, JavaScript, Sensitive Data Exposure, HTML Injection](tryhackme/2026-12-13-how-websites-work.md) |
 | 2026-12-13 | [Putting It All Together: URL-to-page flow, load balancer, CDN, WAF, virtual hosts, static vs dynamic](tryhackme/2026-12-13-putting-it-all-together.md) |
+| 2026-12-14 | [The CIA Triad: confidentiality, integrity, availability, DAD triad, impact in reports](tryhackme/2026-12-14-cia-triad.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux commands I learned, grouped by topic (no level solutions, per OverTheWire rules)
