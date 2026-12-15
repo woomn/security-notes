@@ -30,6 +30,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-13 | [Putting It All Together: URL-to-page flow, load balancer, CDN, WAF, virtual hosts, static vs dynamic](tryhackme/2026-12-13-putting-it-all-together.md) |
 | 2026-12-14 | [The CIA Triad: confidentiality, integrity, availability, DAD triad, impact in reports](tryhackme/2026-12-14-cia-triad.md) |
 | 2026-12-15 | [Cryptography Concepts: plaintext/ciphertext/key, Caesar cipher, ROT13, symmetric encryption, key distribution](tryhackme/2026-12-15-cryptography-concepts.md) |
+| 2026-12-15 | [Become a Hacker: proactive security, pentest vs red team, scope, Gobuster, dictionary attack](tryhackme/2026-12-15-become-a-hacker.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux commands I learned, grouped by topic (no level solutions, per OverTheWire rules)
