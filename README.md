@@ -33,6 +33,11 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-15 | [Become a Hacker: proactive security, pentest vs red team, scope, Gobuster, dictionary attack](tryhackme/2026-12-15-become-a-hacker.md) |
 | 2026-12-15 | [Become a Defender: Blue Team, visibility, prevent/detect/mitigate, defense in depth, SOC/Threat Intel/DFIR](tryhackme/2026-12-15-become-a-defender.md) |
 
+### TryHackMe – after Pre Security
+| Date | Topic |
+|---|---|
+| 2026-12-16 | [Search Skills: official docs first, man pages, netcat basics](tryhackme/2026-12-16-search-skills.md) |
+
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux commands I learned, grouped by topic (no level solutions, per OverTheWire rules)
 
