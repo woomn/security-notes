@@ -37,6 +37,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | Date | Topic |
 |---|---|
 | 2026-12-16 | [Search Skills: official docs first, man pages, netcat basics](tryhackme/2026-12-16-search-skills.md) |
+| 2026-12-16 | [Linux Fundamentals Part 1: terminal vs shell, prompt, whoami, id, echo, quotes, shortcuts](tryhackme/2026-12-16-linux-fundamentals-1.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux commands I learned, grouped by topic (no level solutions, per OverTheWire rules)
