@@ -40,6 +40,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-16 | [Linux Fundamentals Part 1: terminal vs shell, prompt, whoami, id, echo, quotes, shortcuts](tryhackme/2026-12-16-linux-fundamentals-1.md) |
 | 2026-12-16 | [Linux Fundamentals Part 2: SSH, flags, touch/mkdir/cp/mv/rm, permissions, su vs sudo, common directories](tryhackme/2026-12-16-linux-fundamentals-2.md) |
 | 2026-12-16 | [Linux Fundamentals Part 3: nano/vim, wget/scp/http.server, processes & systemctl, cron, apt, logs](tryhackme/2026-12-16-linux-fundamentals-3.md) |
+| 2026-12-17 | [Windows Fundamentals Part 1: editions, desktop, NTFS & permissions, ADS, System32, users & groups, UAC, Task Manager](tryhackme/2026-12-17-windows-fundamentals-1.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux commands I learned, grouped by topic (no level solutions, per OverTheWire rules)
