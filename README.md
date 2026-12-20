@@ -47,6 +47,7 @@ Each note covers the room's key ideas, fills in gaps with extra content (marked 
 | 2026-12-16 | [Linux Fundamentals Part 3: nano/vim, wget/scp/http.server, processes & systemctl, cron, apt, logs](tryhackme/2026-12-16-linux-fundamentals-3.md) |
 | 2026-12-17 | [Windows Fundamentals Part 1: editions, desktop, NTFS & permissions, ADS, System32, users & groups, UAC, Task Manager](tryhackme/2026-12-17-windows-fundamentals-1.md) |
 | 2026-12-20 | [Windows Fundamentals Part 2: MSConfig, UAC levels, Computer Management, msinfo32, resmon, cmd, Registry](tryhackme/2026-12-20-windows-fundamentals-2.md) |
+| 2026-12-20 | [Windows Fundamentals Part 3: Windows Update, Defender antivirus, firewall profiles, SmartScreen, TPM, BitLocker, VSS](tryhackme/2026-12-20-windows-fundamentals-3.md) |
 
 ### OverTheWire
 - [Bandit](overthewire/bandit.md): Linux commands I learned, grouped by topic (no level solutions, per OverTheWire rules)
