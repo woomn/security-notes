@@ -3,6 +3,11 @@
 Bilingual (Thai / English) study notes from my cybersecurity training, written as I go.
 Each note covers the room's key ideas, fills in gaps with extra content (marked ➕), and ends with a **Security angle** from both the attacker's and the defender's side.
 
+## Write-ups
+| Date | Topic |
+|---|---|
+| 2026-12-20 | [Analyzing a DNS Lookup and TCP 3-Way Handshake with Wireshark](write-ups/wireshark-dns-tcp-handshake/) |
+
 ## Contents
 
 ### TryHackMe – Pre Security path
