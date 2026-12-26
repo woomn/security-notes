@@ -2,7 +2,7 @@
 
 Concepts and commands I practised while playing the [Bandit](https://overthewire.org/wargames/bandit/) wargame, a beginner Linux command-line challenge played over SSH.
 
-**Progress:** Level 0 → 15 (started Dec 2026)
+**Progress:** Level 0 → 16 (started Dec 2026)
 
 > OverTheWire asks players not to post passwords, spoilers or solution write-ups. These notes are grouped by **topic**, not by level, and don't say which command solves which level. My level-by-level notes stay private.
 > คำแนะนำของ OverTheWire: ห้ามโพสต์รหัสผ่าน สปอยล์ หรือ write-up เฉลย โน้ตนี้จึงจัดตาม **หัวข้อ** ไม่ใช่ตามด่าน
@@ -110,6 +110,13 @@ ssh <user>@<host> -p <port>
 - `nc HOST PORT` opens a raw TCP connection and sends whatever you type. You can also pipe text in: `echo "hello" | nc HOST PORT`.
 - Security use: netcat is the "Swiss army knife" of networking: checking open ports, banner grabbing (reading a service's version), moving files and catching reverse shells.
 
+## Encrypted connections: SSL/TLS with `openssl s_client`
+- **SSL/TLS** encrypts a connection so people on the network path cannot read it. It is the "S" in HTTPS.
+- `nc` sends plain text, so it cannot talk to a service that only accepts TLS. `openssl s_client -connect HOST:PORT` works like an encrypted `nc`: it does the TLS handshake first, then sends what you type.
+- The long output at the start (`CONNECTED`, `Certificate chain`, `SSL handshake`) is the handshake and the server's **certificate** (its digital ID card), not an error.
+- In interactive mode, a line starting with `K`, `Q` or `R` is read as an openssl command (key update, quit, renegotiate) instead of being sent. Add `-quiet` to turn that off.
+- Security use: plain-text protocols (Telnet, HTTP, raw `nc`) leak passwords to anyone who can sniff the traffic. Pentesters also use `openssl s_client` to check a server's certificate (issuer, expiry, hostname) and which TLS versions it accepts.
+
 ## Pipes
 - `CMD1 | CMD2` sends the output of CMD1 as the input of CMD2. Read left to right in the order things happen.
 
@@ -120,6 +127,7 @@ ssh <user>@<host> -p <port>
 - Encoding (base64) and simple ciphers (ROT13) are not protection: a secret stored that way should be treated as leaked.
 - Identify files by magic bytes, never by extension.
 - Protect private keys like passwords: `chmod 600`, a passphrase, and never in a git repository.
+- Use encrypted protocols (TLS, SSH) for anything secret: plain-text traffic can be read by anyone on the path.
 
 ## Command cheat sheet
 | Command | Purpose |
@@ -151,3 +159,4 @@ ssh <user>@<host> -p <port>
 | `ssh -i KEY user@host -p PORT` | Log in with a private key |
 | `scp -P PORT user@host:FILE .` | Copy a file from a remote host |
 | `nc HOST PORT` | Open a raw TCP connection to a port |
+| `openssl s_client -connect HOST:PORT` | Open an SSL/TLS-encrypted connection |
