@@ -2,7 +2,7 @@
 
 Concepts and commands I practised while playing the [Bandit](https://overthewire.org/wargames/bandit/) wargame, a beginner Linux command-line challenge played over SSH.
 
-**Progress:** Level 0 → 16 (started Dec 2026)
+**Progress:** Level 0 → 17 (started Dec 2026)
 
 > OverTheWire asks players not to post passwords, spoilers or solution write-ups. These notes are grouped by **topic**, not by level, and don't say which command solves which level. My level-by-level notes stay private.
 > คำแนะนำของ OverTheWire: ห้ามโพสต์รหัสผ่าน สปอยล์ หรือ write-up เฉลย โน้ตนี้จึงจัดตาม **หัวข้อ** ไม่ใช่ตามด่าน
@@ -117,6 +117,14 @@ ssh <user>@<host> -p <port>
 - In interactive mode, a line starting with `K`, `Q` or `R` is read as an openssl command (key update, quit, renegotiate) instead of being sent. Add `-quiet` to turn that off.
 - Security use: plain-text protocols (Telnet, HTTP, raw `nc`) leak passwords to anyone who can sniff the traffic. Pentesters also use `openssl s_client` to check a server's certificate (issuer, expiry, hostname) and which TLS versions it accepts.
 
+## Port scanning and service detection with `nmap`
+- `nmap -p START-END HOST` checks a range of ports and reports each as open or closed. `closed (conn-refused)` means nothing is listening there.
+- A plain scan only guesses the service name from the port number (`unknown` for unusual ports). `-sV` actually talks to each port and identifies the service from its reply (e.g. `echo`, `ssl/echo`, `ssh`).
+- List ports with commas and no spaces: `-p 22,80,443`. Options come before the target: `nmap -sV -p 22,80 HOST`.
+- When nmap can't name a service, read its **fingerprint**: it contains the raw replies the service sent (`\x20` = a space). A human-readable reply often tells you exactly what the service is. Reading a service's reply this way is called **banner grabbing**.
+- `CN=SnakeOil` with `self-signed certificate` means the server signed its own TLS certificate. It still encrypts, but no trusted authority vouches for it.
+- Security use: every pentest starts with recon in this order: port scan → service detection → banner grabbing → exploit. Defenders scan their own servers the same way to find services nobody knew were exposed, and flag self-signed certificates because users can't tell a real server from a man-in-the-middle.
+
 ## Pipes
 - `CMD1 | CMD2` sends the output of CMD1 as the input of CMD2. Read left to right in the order things happen.
 
@@ -128,6 +136,7 @@ ssh <user>@<host> -p <port>
 - Identify files by magic bytes, never by extension.
 - Protect private keys like passwords: `chmod 600`, a passphrase, and never in a git repository.
 - Use encrypted protocols (TLS, SSH) for anything secret: plain-text traffic can be read by anyone on the path.
+- Recon comes first: scan ports, identify services and read their banners before attacking anything.
 
 ## Command cheat sheet
 | Command | Purpose |
@@ -160,3 +169,5 @@ ssh <user>@<host> -p <port>
 | `scp -P PORT user@host:FILE .` | Copy a file from a remote host |
 | `nc HOST PORT` | Open a raw TCP connection to a port |
 | `openssl s_client -connect HOST:PORT` | Open an SSL/TLS-encrypted connection |
+| `nmap -p START-END HOST` | Scan a range of ports |
+| `nmap -sV -p P1,P2 HOST` | Identify the service on each port |
