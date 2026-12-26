@@ -2,7 +2,7 @@
 
 Concepts and commands I practised while playing the [Bandit](https://overthewire.org/wargames/bandit/) wargame, a beginner Linux command-line challenge played over SSH.
 
-**Progress:** Level 0 → 17 (started Dec 2026)
+**Progress:** Level 0 → 18 (started Dec 2026)
 
 > OverTheWire asks players not to post passwords, spoilers or solution write-ups. These notes are grouped by **topic**, not by level, and don't say which command solves which level. My level-by-level notes stay private.
 > คำแนะนำของ OverTheWire: ห้ามโพสต์รหัสผ่าน สปอยล์ หรือ write-up เฉลย โน้ตนี้จึงจัดตาม **หัวข้อ** ไม่ใช่ตามด่าน
@@ -125,6 +125,12 @@ ssh <user>@<host> -p <port>
 - `CN=SnakeOil` with `self-signed certificate` means the server signed its own TLS certificate. It still encrypts, but no trusted authority vouches for it.
 - Security use: every pentest starts with recon in this order: port scan → service detection → banner grabbing → exploit. Defenders scan their own servers the same way to find services nobody knew were exposed, and flag self-signed certificates because users can't tell a real server from a man-in-the-middle.
 
+## Comparing files with `diff`
+- `diff OLD NEW` prints only the lines that differ. `<` marks a line from the first file, `>` a line from the second.
+- Put the old file first so the output reads "changed from → to". A header like `42c42` means line 42 was **c**hanged (`a` = added, `d` = deleted).
+- Press **Tab** to auto-complete file names instead of typing them: one missing letter gives `No such file or directory`.
+- Security use: defenders compare configs, `/etc/passwd` or web pages against a known-good copy to spot tampering. File-integrity monitoring (AIDE, Tripwire, Wazuh) automates this with hashes, and `git diff` uses the same idea.
+
 ## Pipes
 - `CMD1 | CMD2` sends the output of CMD1 as the input of CMD2. Read left to right in the order things happen.
 
@@ -171,3 +177,4 @@ ssh <user>@<host> -p <port>
 | `openssl s_client -connect HOST:PORT` | Open an SSL/TLS-encrypted connection |
 | `nmap -p START-END HOST` | Scan a range of ports |
 | `nmap -sV -p P1,P2 HOST` | Identify the service on each port |
+| `diff OLD NEW` | Show lines that differ between two files |
